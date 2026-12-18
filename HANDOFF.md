@@ -2,7 +2,7 @@
 
 ## Start here (next AI session)
 - Owner: Steve Smith. Terse, phone-first. Wants results, links at the end of every reply, Dev Billing link (https://dev-billing.onrender.com) at the end of conversations.
-- Rules: wrapped cards/dropdowns on phones (no sideways tables); headers aligned with their data (numbers right); every summary tile drills down with a Back button; Render env vars by exact name; give clickable Render links; don't attach raw code in chat — deploy, save a copy to his PC, send the link + what changed. Never go idle after giving an ETA.
+- Rules: every app gets pull-down-to-refresh on phones (standing rule, Dec 17 2026); wrapped cards/dropdowns on phones (no sideways tables); headers aligned with their data (numbers right); every summary tile drills down with a Back button; Render env vars by exact name; give clickable Render links; don't attach raw code in chat — deploy, save a copy to his PC, send the link + what changed. Never go idle after giving an ETA.
 - Update this file in the same commit as every change.
 
 ## What it is
@@ -26,8 +26,10 @@ Pricing lives in the `RATES` object at the top of the script (crew hourly by cre
 - 2026-12-17: v1 demo built (all six screens), tested headless at phone width, no JS errors.
 - 2026-12-17: Personalized for Rick's — their logo (logo.png, from ricksmovingandstorage.com), brand red #C8222A + Texas blue, Playfair Display/Open Sans, tagline "Striving for Excellence", "Trusted Texas Movers Since 1991", their real service list, phone/email/DOT in footer.
 - 2026-12-17: Live at https://ricks-moving.onrender.com (Render static site in the Karaoke workspace — MY APPS hit the 25-service cap; Steve deleted oddable-preview to free the slot).
+- 2026-12-17: Professional redesign — sidebar nav (desktop) + bottom tab bar (phone), SVG icons instead of emoji, Source Sans 3 + Playfair Display, ink/blue with Rick's red only for actions and alerts, aligned job table (wraps to cards on phone), plain-language copy. Added pull-down-to-refresh. Fixed 'today' using UTC (after 6 PM Central it showed tomorrow) — now local date; storage key bumped to ricks_demo_v2.
 
 ## Decisions
+- 2026-12-17: Steve asked to make it more professional, and for pull-down refresh on this and every build going forward.
 - 2026-12-17: Steve asked to add Rick's logos and personalize the demo.
 - 2026-12-17: Scope = quotes & booking, crew/truck dispatch, storage units, customer updates & reviews (Steve picked all four).
 - 2026-12-17: Rick is a client to sell to → demo + estimate in Dev Billing.
