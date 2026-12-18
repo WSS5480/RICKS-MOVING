@@ -24,13 +24,15 @@ Pricing lives in the `RATES` object at the top of the script (crew hourly by cre
 
 ## Change log
 - 2026-12-17: v1 demo built (all six screens), tested headless at phone width, no JS errors.
+- 2026-12-17: Personalized for Rick's — their logo (logo.png, from ricksmovingandstorage.com), brand red #C8222A + Texas blue, Playfair Display/Open Sans, tagline "Striving for Excellence", "Trusted Texas Movers Since 1991", their real service list, phone/email/DOT in footer.
+- 2026-12-17: Live at https://ricks-moving.onrender.com (Render static site in the Karaoke workspace — MY APPS hit the 25-service cap; Steve deleted oddable-preview to free the slot).
 
 ## Decisions
+- 2026-12-17: Steve asked to add Rick's logos and personalize the demo.
 - 2026-12-17: Scope = quotes & booking, crew/truck dispatch, storage units, customer updates & reviews (Steve picked all four).
 - 2026-12-17: Rick is a client to sell to → demo + estimate in Dev Billing.
 - 2026-12-17: Demo is client-side only (no backend) so it can be shown today; the production version needs a database, real SMS (e.g. Twilio), card deposits (Stripe), and logins.
 
 ## Open items
-- GitHub repo + Render deploy (cloud GitHub token invalid this session).
 - Dev Billing estimate for Rick's.
 - Production: Postgres backend, Twilio SMS, Stripe deposits/storage autopay, Google review link, staff logins.

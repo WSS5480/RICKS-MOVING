@@ -4,22 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rick's Moving & Storage — Move Desk</title>
-<meta name="theme-color" content="#0f2a44">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0f2a44;--navy2:#173d63;--orange:#f28c28;--bg:#f3f5f8;--card:#fff;--ink:#1b2430;--mut:#667085;--line:#e3e8ef;--ok:#1f9d55;--warn:#d97706;--bad:#d64545;--r:14px}
+:root{--navy:#13286b;--navy2:#1d3ea8;--orange:#c8222a;--bg:#f3f5f8;--card:#fff;--ink:#1b2430;--mut:#667085;--line:#e3e8ef;--ok:#1f9d55;--warn:#d97706;--bad:#d64545;--r:14px}
 *{box-sizing:border-box}
-body{margin:0;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-header{background:var(--navy);color:#fff;padding:14px 16px calc(10px);position:sticky;top:0;z-index:10}
+body{margin:0;font:15px/1.45 "Open Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#fff;color:var(--navy);padding:10px 14px;position:sticky;top:0;z-index:10;border-bottom:4px solid var(--orange);box-shadow:0 2px 10px rgba(0,0,0,.06)}
+header img{height:64px;width:64px;object-fit:contain}
 header .top{display:flex;align-items:center;gap:10px}
-header h1{font-size:17px;margin:0;flex:1}
-header h1 small{display:block;font-weight:400;opacity:.75;font-size:12px}
+header h1{font:800 18px/1.2 "Playfair Display",serif;margin:0;flex:1;color:var(--orange)}
+header h1 small{display:block;font:600 12px "Open Sans",sans-serif;color:var(--navy);margin-top:2px}
 .badge{background:var(--orange);color:#fff;border-radius:99px;padding:2px 9px;font-size:11px;font-weight:700}
 nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-nav button{background:var(--navy2);color:#fff;border:0;border-radius:99px;padding:7px 12px;font-size:13px;cursor:pointer}
+nav button{background:var(--navy);color:#fff;border:0;border-radius:99px;padding:7px 12px;font-size:13px;cursor:pointer}
 nav button.on{background:var(--orange)}
 main{max-width:980px;margin:0 auto;padding:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px}
-h2{font-size:18px;margin:4px 0 12px}
+h2{font:800 21px/1.25 "Playfair Display",serif;margin:4px 0 12px;color:var(--navy)}
 h3{font-size:15px;margin:0 0 8px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:12px}
 .tile{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px;cursor:pointer;text-align:left}
@@ -61,18 +65,18 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:20px}
 </head>
 <body>
 <header>
-  <div class="top"><h1>Rick's Moving &amp; Storage<small>Move Desk · McAllen, TX</small></h1><span class="badge">DEMO</span></div>
+  <div class="top"><img src="logo.png" alt="Rick's Moving &amp; Storage"><h1>Rick's Moving &amp; Storage<small>Move Desk · Striving for Excellence</small></h1><span class="badge">DEMO</span></div>
   <nav id="nav"></nav>
 </header>
 <main id="app"></main>
 <div class="toast" id="toast"></div>
-<footer>Demo build · sample data only · <a href="#" onclick="resetDemo();return false">Reset demo data</a></footer>
+<footer><img src="logo.png" alt="" style="width:72px;height:72px"><br><b>Rick's Moving &amp; Storage</b> · Trusted Texas Movers Since 1991<br>4005 W US Hwy 83, McAllen, TX 78501 · <a href="tel:9566315764">(956) 631-5764</a><br>service@ricksmovingandstoragecompany.com · USDOT 1082164<br><br>Demo build for Rick's · sample data only · <a href="#" onclick="resetDemo();return false">Reset demo data</a></footer>
 <script>
 /* ===== Data ===== */
 const KEY='ricks_demo_v1';
 const RATES={crewHour:{2:119,3:159,4:199},truckFee:85,travelMin:1,mileRate:2.25,packHour:45,
   sizes:{'Studio / 1BR':{hrs:3,crew:2},'2 Bedroom':{hrs:5,crew:3},'3 Bedroom':{hrs:7,crew:3},'4+ Bedroom':{hrs:9,crew:4},'Office / Commercial':{hrs:8,crew:4}},
-  extras:{Piano:250,'Safe / gun safe':200,'Full packing':0,'Boxes & materials':120,'Stairs (per flight)':40}};
+  extras:{Piano:250,'Safe / gun safe':200,'Specialty items (art, antiques)':150,'Full packing':0,'Boxes & materials':120,'Senior move assistance':95,'Stairs (per flight)':40}};
 const today=new Date();const iso=d=>d.toISOString().slice(0,10);
 const addD=n=>{const d=new Date(today);d.setDate(d.getDate()+n);return iso(d)};
 function seed(){return{
@@ -125,7 +129,7 @@ function office(){const t=iso(today);const todays=D.jobs.filter(j=>j.date===t);
  const occ=D.units.filter(u=>u.tenant).length;const due=D.units.filter(u=>u.status==='Due');
  const rev=D.jobs.filter(j=>j.review);const avg=rev.length?(rev.reduce((a,j)=>a+j.review,0)/rev.length).toFixed(1):'—';
  const bookedVal=D.jobs.filter(j=>j.status!=='Quoted'&&j.status!=='Complete').reduce((a,j)=>a+j.est,0);
- return `<h2>Good ${today.getHours()<12?'morning':'afternoon'}, Rick</h2>
+ return `<h2>Good ${today.getHours()<12?'morning':today.getHours()<17?'afternoon':'evening'}, Rick's team</h2><p class="mut" style="margin-top:-8px">Local · Long-distance · Residential · Commercial · Senior · Packing · Storage · Specialty items</p>
  <div class="tiles">
   <button class="tile" onclick="go('list','today')"><b>${todays.length}</b><span>Moves today</span></button>
   <button class="tile" onclick="go('list','upcoming')"><b>${upcoming.length}</b><span>Booked upcoming</span></button>
@@ -171,11 +175,11 @@ function upd(id,k,v){const j=D.jobs.find(x=>x.id===id);j[k]=v;save();toast('Save
 function setStatus(id,s){const j=D.jobs.find(x=>x.id===id);j.status=s;
  const txt={Booked:`Hi ${j.name.split(' ')[0]}, your move with Rick's Moving & Storage is booked for ${fmtD(j.date)} ${j.time}. Reply C to confirm.`,
   'En-route':`Rick's crew is on the way! ${crewName(j.crew)} is headed to ${j.to}.`,Loading:`Your Rick's crew has arrived and started loading.`,
-  Complete:`Your move is complete — thank you for choosing Rick's! How did we do? Tap to leave a review: ricks.link/r/${j.id}`}[s];
+  Complete:`Your move is complete — thank you for choosing Rick's! How did we do? Tap to leave a review: ricksmovingandstorage.com/review/${j.id}`}[s];
  if(txt)sms(j,txt);save();toast(txt?'Status updated · customer texted':'Status updated');render()}
 function takePay(id){const j=D.jobs.find(x=>x.id===id);j.paid=j.est;sms(j,`Payment received — thank you! Receipt for move #${j.id}: ${money(j.est)}.`);save();toast('Payment recorded');render()}
 function remind(id){const j=D.jobs.find(x=>x.id===id);sms(j,`Reminder: Rick's Moving & Storage arrives ${fmtD(j.date)} at ${j.time||'your scheduled time'}. Questions? (956) 631-5764`);toast('Reminder texted');render()}
-function askReview(id){const j=D.jobs.find(x=>x.id===id);sms(j,`Thanks for moving with Rick's! Mind leaving a quick review? ricks.link/r/${j.id}`);toast('Review request sent');render()}
+function askReview(id){const j=D.jobs.find(x=>x.id===id);sms(j,`Thanks for moving with Rick's! Mind leaving a quick review? ricksmovingandstorage.com/review/${j.id}`);toast('Review request sent');render()}
 
 /* ===== Customer quote & booking ===== */
 let Q={step:1,size:'2 Bedroom',miles:10,extras:[],date:addD(5)};
@@ -184,7 +188,7 @@ function quote(){const c=calc(Q);
   <p class="mut">We texted a confirmation to ${esc(Q.phone)}. Rick's office will call to confirm your arrival window.</p>
   <button class="btn" onclick="Q={step:1,size:'2 Bedroom',miles:10,extras:[],date:addD(5)};render()">Start another quote</button>
   <button class="btn l" onclick="go('job',${Q.id})">Open in office view</button></div>`;
- return `<div class="card"><h2>Instant moving quote</h2><p class="mut">Local & Texas moves · licensed & insured · family-owned in the RGV</p>
+ return `<div class="card"><div style="text-align:center"><img src="logo.png" alt="" style="width:120px;height:120px"><h2 style="margin:0">Get Your Free Quote</h2><p class="mut">35 years of trusted family moving in the Rio Grande Valley and all of Texas · licensed &amp; insured</p></div>
  <div class="steps"><div class="on"></div><div class="${Q.step>1?'on':''}"></div><div></div></div>
  ${Q.step===1?`<div class="row"><div><label>Home size</label><select onchange="Q.size=this.value;render()">${Object.keys(RATES.sizes).map(s=>`<option ${s===Q.size?'selected':''}>${s}</option>`).join('')}</select></div>
  <div><label>Approx. miles between homes</label><input type="number" min="0" value="${Q.miles}" onchange="Q.miles=+this.value;render()"></div></div>
@@ -196,7 +200,7 @@ function quote(){const c=calc(Q);
  <button class="btn o" onclick="Q.step=2;render()">Book this move ›</button>`
  :`<div class="row"><div><label>Your name</label><input value="${esc(Q.name||'')}" oninput="Q.name=this.value"></div><div><label>Mobile phone</label><input type="tel" value="${esc(Q.phone||'')}" placeholder="(956) 555-0100" oninput="Q.phone=this.value"></div></div>
  <div class="row"><div><label>Move date</label><input type="date" value="${Q.date}" onchange="Q.date=this.value"></div><div><label>Arrival window</label><select onchange="Q.time=this.value"><option>8:00 AM</option><option>10:00 AM</option><option>1:00 PM</option></select></div></div>
- <div class="card" style="background:#f8fafc;margin-top:12px"><span class="mut">Estimated price</span><div class="total">${money(c.total)}</div><span class="mut">$100 deposit holds your date · balance due on move day</span></div>
+ <div class="card" style="background:#f8fafc;margin-top:12px"><span class="mut">Estimated price</span><div class="total">${money(c.total)}</div><span class="mut">$100 deposit holds your date · balance due on move day · Amex, Discover, Mastercard, Visa</span></div>
  <div class="row"><button class="btn l" onclick="Q.step=1;render()">‹ Back</button><button class="btn o" onclick="book()">Pay $100 deposit & book</button></div>`}</div>`}
 function tog(x){Q.extras=Q.extras.includes(x)?Q.extras.filter(e=>e!==x):[...Q.extras,x];render()}
 function book(){if(!Q.name||!Q.phone){toast('Add your name and phone');return}const c=calc(Q);const id=++D.seq;
